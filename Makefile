@@ -155,6 +155,12 @@ UPROGS=\
 	$U/_proctree\
 	$U/_orphan\
 	$U/_states\
+	$U/_prodcons\
+
+$U/_prodcons: $U/prodcons.o $U/uthread.o $U/uthread_switch.o $(ULIB)
+	$(LD) $(LDFLAGS) -T $U/user.ld -o $U/_prodcons $U/prodcons.o $U/uthread.o $U/uthread_switch.o $(ULIB)
+	$(OBJDUMP) -S $U/_prodcons > $U/prodcons.asm
+	$(OBJDUMP) -t $U/_prodcons | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$$/d' > $U/prodcons.sym
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
