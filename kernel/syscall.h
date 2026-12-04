@@ -25,3 +25,4 @@
 #define SYS_waitpid 23
 #define SYS_ps      24
 #define SYS_kill2   25
+#define SYS_proclog 26

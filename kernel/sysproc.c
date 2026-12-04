@@ -141,3 +141,13 @@ sys_kill2(void)
   argint(1, &sig);
   return kill2(pid, sig);
 }
+
+uint64
+sys_proclog(void)
+{
+  int pid;
+  uint64 addr;
+  argint(0, &pid);
+  argaddr(1, &addr);
+  return proclog(pid, addr);
+}

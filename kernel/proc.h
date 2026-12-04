@@ -1,4 +1,22 @@
 // Saved registers for kernel context switches.
+
+
+#define NPROCLOG 32
+
+struct state_event {
+  int old_state;
+  int new_state;
+  uint64 ticks;
+};
+
+struct proclog_info {
+  int pid;
+  int count;
+  struct state_event events[NPROCLOG];
+};
+
+
+
 struct context {
   uint64 ra;
   uint64 sp;
@@ -81,6 +99,10 @@ enum procstate { UNUSED, USED, SLEEPING, RUNNABLE, RUNNING, ZOMBIE };
 // Per-process state
 struct proc {
   struct spinlock lock;
+
+  struct state_event log_buf[NPROCLOG];
+  int log_head;
+  int log_count;
 
   // p->lock must be held when using these:
   enum procstate state; // Process state

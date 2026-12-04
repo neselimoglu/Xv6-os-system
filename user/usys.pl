@@ -48,3 +48,4 @@ entry("getppid");
 entry("waitpid");
 entry("ps");
 entry("kill2");
+entry("proclog");

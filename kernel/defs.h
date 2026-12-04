@@ -108,6 +108,8 @@ int             getppid(void);
 int             waitpid(int);
 int             ps(int);
 int             kill2(int, int);
+void            log_state(struct proc *p, int next_state);
+int             proclog(int pid, uint64 addr);
 
 // swtch.S
 void            swtch(struct context*, struct context*);

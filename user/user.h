@@ -54,3 +54,17 @@ int getppid(void);
 int waitpid(int);
 int ps(int);
 int kill2(int, int);
+
+struct state_event {
+  int old_state;
+  int new_state;
+  uint64 ticks;
+};
+
+struct proclog_info {
+  int pid;
+  int count;
+  struct state_event events[32];
+};
+
+int proclog(int pid, uint64 addr);

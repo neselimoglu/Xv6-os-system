@@ -11,6 +11,7 @@ extern uint64 sys_getppid(void);
 extern uint64 sys_waitpid(void);
 extern uint64 sys_ps(void);
 extern uint64 sys_kill2(void);
+extern uint64 sys_proclog(void);
 
 // Fetch the uint64 at addr from the current process.
 int
@@ -139,6 +140,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_waitpid] = sys_waitpid,
   [SYS_ps]      = sys_ps,
   [SYS_kill2]   = sys_kill2,
+  [SYS_proclog] = sys_proclog
   // clang-format on
 };
 
@@ -158,3 +160,5 @@ syscall(void)
     p->trapframe->a0 = -1;
   }
 }
+
+extern uint64 sys_proclog(void);

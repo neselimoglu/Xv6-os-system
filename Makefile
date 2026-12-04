@@ -154,6 +154,7 @@ UPROGS=\
 	$U/_pingpong\
 	$U/_proctree\
 	$U/_orphan\
+	$U/_states\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
