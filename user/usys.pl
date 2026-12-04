@@ -43,3 +43,8 @@ entry("sbrk");
 entry("pause");
 entry("uptime");
 entry("sync");
+
+entry("getppid");
+entry("waitpid");
+entry("ps");
+entry("kill2");

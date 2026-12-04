@@ -7,6 +7,11 @@
 #include "syscall.h"
 #include "defs.h"
 
+extern uint64 sys_getppid(void);
+extern uint64 sys_waitpid(void);
+extern uint64 sys_ps(void);
+extern uint64 sys_kill2(void);
+
 // Fetch the uint64 at addr from the current process.
 int
 fetchaddr(uint64 addr, uint64 *ip)
@@ -130,6 +135,10 @@ static uint64 (*syscalls[])(void) = {
   [SYS_mkdir]   = sys_mkdir,
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
+  [SYS_getppid] = sys_getppid,
+  [SYS_waitpid] = sys_waitpid,
+  [SYS_ps]      = sys_ps,
+  [SYS_kill2]   = sys_kill2,
   // clang-format on
 };
 

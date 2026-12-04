@@ -110,3 +110,34 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+ 
+uint64
+sys_getppid(void)
+{
+  return getppid();
+}
+
+uint64
+sys_waitpid(void)
+{
+  int pid;
+  argint(0, &pid);
+  return waitpid(pid);
+}
+
+uint64
+sys_ps(void)
+{
+  int pid;
+  argint(0, &pid);
+  return ps(pid);
+}
+
+uint64
+sys_kill2(void)
+{
+  int pid, sig;
+  argint(0, &pid);
+  argint(1, &sig);
+  return kill2(pid, sig);
+}

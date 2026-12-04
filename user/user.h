@@ -48,3 +48,9 @@ void printf(const char *, ...) __attribute__((format(printf, 1, 2)));
 // umalloc.c
 void *malloc(uint);
 void free(void *);
+
+//my
+int getppid(void);
+int waitpid(int);
+int ps(int);
+int kill2(int, int);

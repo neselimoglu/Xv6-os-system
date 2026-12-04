@@ -21,3 +21,7 @@
 #define SYS_mkdir  20
 #define SYS_close  21
 #define SYS_sync   22
+#define SYS_getppid 22
+#define SYS_waitpid 23
+#define SYS_ps      24
+#define SYS_kill2   25

@@ -701,3 +701,126 @@ procdump(void)
     printk("\n");
   }
 }
+int
+getppid(void)
+{
+  struct proc *p = myproc();
+  int ppid = -1;
+
+  acquire(&wait_lock);
+  if(p->parent){
+    ppid = p->parent->pid;
+  }
+  release(&wait_lock);
+  return ppid;
+}
+
+int
+waitpid(int pid)
+{
+  struct proc *pp;
+  int havekids, status;
+  struct proc *p = myproc();
+
+  if(pid <= 0){
+    return -1;
+  }
+
+  acquire(&wait_lock);
+
+  for(;;){
+    havekids = 0;
+    for(pp = proc; pp < &proc[NPROC]; pp++){
+      if(pp->parent == p && pp->pid == pid){
+        havekids = 1;
+        acquire(&pp->lock);
+        if(pp->state == ZOMBIE){
+          status = pp->xstate;
+          freeproc(pp);
+          release(&pp->lock);
+          release(&wait_lock);
+          return status;
+        }
+        release(&pp->lock);
+      }
+    }
+
+    if(!havekids || killed(p)){
+      release(&wait_lock);
+      return -1;
+    }
+
+    sleep_prepare(p);
+    release(&wait_lock);
+    sleep();
+    acquire(&wait_lock);
+  }
+}
+
+int
+ps(int pid)
+{
+  struct proc *p;
+  int found = 0;
+  static char *states[] = {
+    [UNUSED]   =  "unused",
+    [USED]      =  "used",
+    [SLEEPING]  =  "sleep",
+    [RUNNABLE]  =  "runble",
+    [RUNNING]   =  "run   ",
+    [ZOMBIE]    =  "zombie"
+  };
+
+  for(p = proc; p < &proc[NPROC]; p++){
+    acquire(&p->lock);
+    if(p->state != UNUSED && (pid == 0 || p->pid == pid)){
+      int ppid = -1;
+      acquire(&wait_lock);
+      if(p->parent){
+        ppid = p->parent->pid;
+      }
+      release(&wait_lock);
+
+      char *state = "???";
+      if(p->state >= 0 && p->state < NELEM(states) && states[p->state]){
+        state = states[p->state];
+      }
+      printk("%d %d %s %s\n", p->pid, ppid, state, p->name);
+      found = 1;
+    }
+    release(&p->lock);
+  }
+
+  if(pid != 0 && !found){
+    return -1;
+  }
+  return 0;
+}
+
+int
+kill2(int pid, int sig)
+{
+  struct proc *p;
+
+  if(pid <= 0 || sig < 0){
+    return -1;
+  }
+
+  for(p = proc; p < &proc[NPROC]; p++){
+    acquire(&p->lock);
+    if(p->pid == pid){
+      if(p->state == UNUSED || p->state == ZOMBIE){
+        release(&p->lock);
+        return -1;
+      }
+      p->killed = 1;
+      if(p->state == SLEEPING && p->chan == 0){
+        p->state = RUNNABLE;
+      }
+      release(&p->lock);
+      return 0;
+    }
+    release(&p->lock);
+  }
+  return -1;
+}

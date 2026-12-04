@@ -104,6 +104,11 @@ int             either_copyout(int user_dst, uint64 dst, void *src, uint64 len);
 int             either_copyin(void *dst, int user_src, uint64 src, uint64 len);
 void            procdump(void);
 
+int             getppid(void);
+int             waitpid(int);
+int             ps(int);
+int             kill2(int, int);
+
 // swtch.S
 void            swtch(struct context*, struct context*);
 
