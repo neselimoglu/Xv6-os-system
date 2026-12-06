@@ -1,4 +1,5 @@
 	.text
+
 	.globl thread_switch
 thread_switch:
 	sd ra, 0(a0)

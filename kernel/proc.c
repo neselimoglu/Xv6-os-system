@@ -609,12 +609,9 @@ getppid(void)
 {
   struct proc *p = myproc();
   int ppid = -1;
-
-  acquire(&wait_lock);
   if(p->parent){
     ppid = p->parent->pid;
   }
-  release(&wait_lock);
   return ppid;
 }
 
@@ -639,6 +636,7 @@ waitpid(int pid)
         acquire(&pp->lock);
         if(pp->state == ZOMBIE){
           status = pp->xstate;
+          pp->parent = 0;
           freeproc(pp);
           release(&pp->lock);
           release(&wait_lock);
@@ -673,16 +671,15 @@ ps(int pid)
     [RUNNING]   =  "run   ",
     [ZOMBIE]    =  "zombie"
   };
+acquire(&wait_lock); 
 
   for(p = proc; p < &proc[NPROC]; p++){
     acquire(&p->lock);
     if(p->state != UNUSED && (pid == 0 || p->pid == pid)){
       int ppid = -1;
-      acquire(&wait_lock);
       if(p->parent){
         ppid = p->parent->pid;
       }
-      release(&wait_lock);
 
       char *state = "???";
       if(p->state >= 0 && p->state < NELEM(states) && states[p->state]){
@@ -693,7 +690,7 @@ ps(int pid)
     }
     release(&p->lock);
   }
-
+  release(&wait_lock);
   if(pid != 0 && !found){
     return -1;
   }

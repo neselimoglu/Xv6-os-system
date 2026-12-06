@@ -1,11 +1,12 @@
-#define FREE        0x0
-#define RUNNING     0x1
-#define RUNNABLE    0x2
+#ifndef UTHREAD_H
+#define UTHREAD_H
 
+#define MAX_THREAD  8
 #define STACK_SIZE  8192
-#define MAX_THREAD  4
 
-struct thread_context {
+enum tstate { T_FREE, T_RUNNABLE, T_RUNNING, T_ZOMBIE };
+
+struct tcontext {
   uint64 ra;
   uint64 sp;
   uint64 s0;
@@ -23,13 +24,27 @@ struct thread_context {
 };
 
 struct thread {
-  char       stack[STACK_SIZE];
-  int        state;
-  struct thread_context context;
+  int tid;
+  enum tstate state;
+  struct tcontext context;
+  void (*fn)(void *);
+  void *arg;
+  char stack[STACK_SIZE];
+};
+
+struct thread_mutex {
+  int locked;
+  int owner;
 };
 
 void thread_init(void);
-void thread_schedule(void);
-void thread_create(void (*func)());
+int  thread_create(void (*fn)(void *), void *arg);
 void thread_yield(void);
+int  thread_join(int tid);
 void thread_exit(void);
+
+void thread_mutex_init(struct thread_mutex *m);
+void thread_mutex_lock(struct thread_mutex *m);
+void thread_mutex_unlock(struct thread_mutex *m);
+
+#endif

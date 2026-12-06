@@ -21,9 +21,9 @@
 #define SYS_mkdir  20
 #define SYS_close  21
 #define SYS_sync   22
-#define SYS_getppid 22
-#define SYS_waitpid 23
-#define SYS_ps      24
-#define SYS_kill2   25
-#define SYS_proclog 26
-#define SYS_getreadcount 27
+#define SYS_getppid 23
+#define SYS_waitpid 24
+#define SYS_ps      25
+#define SYS_kill2   26
+#define SYS_proclog 27
+#define SYS_getreadcount 28
