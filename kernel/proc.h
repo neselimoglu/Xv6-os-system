@@ -103,6 +103,7 @@ struct proc {
   struct state_event log_buf[NPROCLOG];
   int log_head;
   int log_count;
+  uint64 readcount;
 
   // p->lock must be held when using these:
   enum procstate state; // Process state

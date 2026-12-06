@@ -12,6 +12,7 @@ extern uint64 sys_waitpid(void);
 extern uint64 sys_ps(void);
 extern uint64 sys_kill2(void);
 extern uint64 sys_proclog(void);
+extern uint64 sys_getreadcount(void);
 
 // Fetch the uint64 at addr from the current process.
 int
@@ -140,7 +141,8 @@ static uint64 (*syscalls[])(void) = {
   [SYS_waitpid] = sys_waitpid,
   [SYS_ps]      = sys_ps,
   [SYS_kill2]   = sys_kill2,
-  [SYS_proclog] = sys_proclog
+  [SYS_proclog] = sys_proclog,
+  [SYS_getreadcount] = sys_getreadcount,
   // clang-format on
 };
 

@@ -49,3 +49,5 @@ entry("waitpid");
 entry("ps");
 entry("kill2");
 entry("proclog");
+
+entry("getreadcount");

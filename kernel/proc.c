@@ -127,6 +127,7 @@ found:
   p->log_count = 0;
   memset(p->log_buf, 0, sizeof(p->log_buf));
   p->state = USED;
+  p->readcount = 0;
 
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
     freeproc(p);
@@ -254,6 +255,7 @@ kfork(void)
     return -1;
   }
   np->sz = p->sz;
+  np->readcount = 0;
 
   *(np->trapframe) = *(p->trapframe);
 

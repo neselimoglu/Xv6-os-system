@@ -76,7 +76,11 @@ sys_read(void)
   argint(2, &n);
   if (argfd(0, 0, &f) < 0)
     return -1;
-  return fileread(f, p, n);
+  int ret = fileread(f, p, n);
+if (ret > 0) {
+  myproc()->readcount += ret;
+}
+return ret;
 }
 
 uint64

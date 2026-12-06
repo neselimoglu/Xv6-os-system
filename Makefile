@@ -156,6 +156,9 @@ UPROGS=\
 	$U/_orphan\
 	$U/_states\
 	$U/_prodcons\
+	$U/_cp\
+	$U/_redir\
+	$U/_readtest\
 
 $U/_prodcons: $U/prodcons.o $U/uthread.o $U/uthread_switch.o $(ULIB)
 	$(LD) $(LDFLAGS) -T $U/user.ld -o $U/_prodcons $U/prodcons.o $U/uthread.o $U/uthread_switch.o $(ULIB)

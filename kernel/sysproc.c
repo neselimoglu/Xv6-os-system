@@ -151,3 +151,8 @@ sys_proclog(void)
   argaddr(1, &addr);
   return proclog(pid, addr);
 }
+uint64
+sys_getreadcount(void)
+{
+  return myproc()->readcount;
+}

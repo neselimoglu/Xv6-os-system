@@ -26,3 +26,4 @@
 #define SYS_ps      24
 #define SYS_kill2   25
 #define SYS_proclog 26
+#define SYS_getreadcount 27

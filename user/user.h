@@ -68,3 +68,4 @@ struct proclog_info {
 };
 
 int proclog(int pid, uint64 addr);
+int getreadcount(void);
