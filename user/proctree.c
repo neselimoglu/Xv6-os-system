@@ -40,6 +40,9 @@ main(int argc, char *argv[])
     }
     wait(0);
   }
+  
+//wait(0);
+//wait(0);
 
   printf("L=0 P=%d PP=-1\n", root_pid);
   exit(0);
