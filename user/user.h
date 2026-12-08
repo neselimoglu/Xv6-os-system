@@ -49,7 +49,7 @@ void printf(const char *, ...) __attribute__((format(printf, 1, 2)));
 void *malloc(uint);
 void free(void *);
 
-//my
+//my --------------------------------------------
 int getppid(void);
 int waitpid(int);
 int ps(int);
@@ -67,5 +67,5 @@ struct proclog_info {
   struct state_event events[32];
 };
 
-int proclog(int pid, uint64 addr);
+int proclog(int);
 int getreadcount(void);

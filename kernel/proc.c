@@ -5,6 +5,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "defs.h"
+#include <stdio.h>
 
 extern uint ticks;
 
@@ -110,7 +111,6 @@ static struct proc *
 allocproc(void)
 {
   struct proc *p;
-
   for (p = proc; p < &proc[NPROC]; p++) {
     acquire(&p->lock);
     if (p->state == UNUSED) {
@@ -724,19 +724,24 @@ kill2(int pid, int sig)
   }
   return -1;
 }
+static char *statenames[] = {
+  [UNUSED]   "UNUSED",
+  [USED]     "USED",
+  [SLEEPING] "SLEEPING",
+  [RUNNABLE] "RUNNABLE",
+  [RUNNING]  "RUNNING",
+  [ZOMBIE]   "ZOMBIE",
+};
 
 int
-proclog(int pid, uint64 addr)
+proclog(int pid)
 {
   struct proc *p;
   struct proclog_info info;
   int found = 0;
 
-  if(pid <= 0 || addr == 0)
+  if(pid <= 0)
     return -1;
-
-  memset(&info, 0, sizeof(info));
-  info.pid = pid;
 
   for(p = proc; p < &proc[NPROC]; p++){
     acquire(&p->lock);
@@ -744,9 +749,8 @@ proclog(int pid, uint64 addr)
       int n = p->log_count;
       int start = (p->log_head - n + NPROCLOG) % NPROCLOG;
       info.count = n;
-      for(int i = 0; i < n; i++){
+      for(int i = 0; i < n; i++)
         info.events[i] = p->log_buf[(start + i) % NPROCLOG];
-      }
       found = 1;
       release(&p->lock);
       break;
@@ -757,8 +761,11 @@ proclog(int pid, uint64 addr)
   if(!found)
     return -1;
 
-  if(either_copyout(1, addr, (char *)&info, sizeof(info)) < 0)
-    return -1;
-
+  for(int i = 0; i < info.count; i++){
+    printk("%d: %s -> %s\n",
+           (int)info.events[i].ticks,
+           statenames[info.events[i].old_state],
+           statenames[info.events[i].new_state]);
+  }
   return 0;
 }

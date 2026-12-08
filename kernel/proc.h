@@ -1,6 +1,5 @@
 // Saved registers for kernel context switches.
 
-
 #define NPROCLOG 32
 
 struct state_event {

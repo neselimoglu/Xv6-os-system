@@ -12,7 +12,7 @@ main(int argc, char *argv[])
   }
 
   if(wpid == 0){
-    pause(10);
+    pause(5);
     exit(7);
   }
 
@@ -27,7 +27,7 @@ main(int argc, char *argv[])
 
   if(pid == 0){
     for(int i = 0; i < 5; i++){
-      pause(20);
+      pause(5);
     }
     int ppid = getppid();
     if(ppid == 1){

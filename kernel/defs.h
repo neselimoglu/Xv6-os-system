@@ -109,7 +109,8 @@ int             waitpid(int);
 int             ps(int);
 int             kill2(int, int);
 void            log_state(struct proc *p, int next_state);
-int             proclog(int pid, uint64 addr);
+
+int             proclog(int);
 
 // swtch.S
 void            swtch(struct context*, struct context*);
@@ -188,6 +189,7 @@ void            plic_complete(int);
 void            virtio_disk_init(void);
 void            virtio_disk_rw(struct buf *, int);
 void            virtio_disk_intr(void);
+
 
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x) / sizeof((x)[0]))

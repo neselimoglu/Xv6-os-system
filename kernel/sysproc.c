@@ -146,11 +146,10 @@ uint64
 sys_proclog(void)
 {
   int pid;
-  uint64 addr;
   argint(0, &pid);
-  argaddr(1, &addr);
-  return proclog(pid, addr);
+  return proclog(pid);
 }
+
 uint64
 sys_getreadcount(void)
 {
