@@ -44,8 +44,8 @@ Ensure you have the RISC-V / x86 cross-compiler toolchain and **QEMU** installed
 # Compile the kernel and user-space programs
 make
 
-# Boot xv6 inside QEMU (no graphical window)
-make qemu-nox
+# Boot xv6 inside QEMU 
+make qemu
 ```
 
 Once inside the xv6 shell, you can run any of the implemented utilities directly (e.g., `ps`, `proctree 2 2`, `pingpong`, `prodcons`, `readtest`).
